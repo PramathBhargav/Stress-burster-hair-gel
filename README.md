@@ -14,3 +14,5 @@ A hair gel which will instantly clear all the stress and makes you feel relaxed.
   Smooths out reactive anxiety before tense talks or meetings.
   Instant Sleep Preparation.
   Strips away the heavy dread attached to boring chores or homework.
+
+Safety Warning: Do not use more than once a day or you'll get too relaxed to do EL!
