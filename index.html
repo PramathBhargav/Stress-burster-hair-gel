@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stress Burster Hair Gel</title>
+  <style>
+    :root {
+      --bg-deep: #0A0F2C;
+      --bg-mid: #111b4a;
+      --bg-accent: #182963;
+      --card-bg: linear-gradient(160deg, rgba(22, 34, 82, 0.88) 0%, rgba(10, 15, 44, 0.94) 100%);
+      --surface-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 26, 68, 0.62) 100%);
+      --silver-bright: #e4edf7;
+      --silver-mid: #9fb2c9;
+      --silver-dark: #5e728f;
+      --silver-border: rgba(205, 221, 238, 0.55);
+      --text-primary: #f5faff;
+      --text-secondary: #d4e3f5;
+      --text-muted: #9cb4d4;
+      --accent: #00F0FF;
+      --accent-mid: #00b8d9;
+      --accent-dark: #007fa3;
+      --accent-glow: rgba(0, 240, 255, 0.45);
+      --accent-soft: rgba(0, 240, 255, 0.14);
+      --track-bg: rgba(16, 28, 72, 0.95);
+      --warning-bg: linear-gradient(135deg, rgba(72, 42, 14, 0.88), rgba(44, 24, 10, 0.92));
+      --warning-border: #ffb347;
+      --warning-text: #ffe6bf;
+      --success-bg: linear-gradient(135deg, rgba(0, 76, 86, 0.82), rgba(8, 38, 56, 0.9));
+      --success-border: #00F0FF;
+      --success-text: #e0fbff;
+      --shadow-card:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(0, 240, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(0, 240, 255, 0.2);
+      --radius-card: 26px;
+      --radius-inner: 18px;
+      --radius-btn: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(0, 240, 255, 0.18) 0%, rgba(0, 240, 255, 0) 60%),
+        radial-gradient(ellipse 70% 50% at 88% 88%, rgba(74, 114, 255, 0.22) 0%, rgba(74, 114, 255, 0) 62%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        linear-gradient(155deg, var(--bg-mid) 0%, var(--bg-deep) 58%, #070b21 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+      line-height: 1.5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card-bg);
+      border: 2px solid transparent;
+      border-radius: var(--radius-card);
+      background-clip: padding-box;
+      box-shadow: var(--shadow-card);
+      padding: 34px 28px 28px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Metallic silver outer bevel frame */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-card);
+      padding: 2px;
+      background: linear-gradient(
+        145deg,
+        #f2f7fc 0%,
+        #8fa3bd 22%,
+        #00F0FF 48%,
+        #6a7f9c 74%,
+        #e2ecf7 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Glossy Y2K top sheen */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 110px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.04) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.72) 0%, rgba(0, 240, 255, 0.32) 38%, rgba(10, 15, 44, 0.92) 100%);
+      border: 2px solid var(--silver-bright);
+      box-shadow:
+        0 0 18px var(--accent-glow),
+        inset 0 2px 6px rgba(255, 255, 255, 0.6);
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .badge svg {
+      filter: drop-shadow(0 0 6px var(--accent));
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        0 0 14px rgba(0, 240, 255, 0.55),
+        0 2px 0 rgba(0, 0, 0, 0.5);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      background: var(--surface-bg);
+      border: 1.5px solid var(--silver-border);
+      border-radius: var(--radius-inner);
+      padding: 20px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.35),
+        0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .section + .section {
+      margin-top: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.28);
+    }
+
+    .stress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(10, 15, 44, 0.86) 100%);
+      border: 1.5px solid var(--silver-bright);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow:
+        0 0 12px rgba(0, 240, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .stress-pill span.num {
+      color: var(--accent);
+      font-size: 1rem;
+      text-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .slider-wrap {
+      margin-bottom: 16px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid var(--silver-border);
+      background: linear-gradient(to right, var(--accent) 0%, var(--accent) 44.4%, var(--track-bg) 44.4%, var(--track-bg) 100%);
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.55),
+        0 0 10px rgba(0, 240, 255, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus-visible {
+      box-shadow:
+        0 0 0 3px rgba(0, 240, 255, 0.45),
+        0 0 16px rgba(0, 240, 255, 0.35);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c6d8ec 52%, #7a92b0 100%);
+      border: 2.5px solid var(--accent);
+      box-shadow:
+        0 0 14px var(--accent-glow),
+        0 3px 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      box-shadow:
+        0 0 20px rgba(0, 240, 255, 0.7),
+        0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c6d8ec 52%, #7a92b0 100%);
+      border: 2.5px solid var(--accent);
+      box-shadow:
+        0 0 14px var(--accent-glow),
+        0 3px 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: none;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.5);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #98fbff 0%, #00F0FF 48%, #00a8c8 100%);
+      color: #061026;
+      border: 1.5px solid #e6fcff;
+      padding: 12px 20px;
+      box-shadow:
+        0 0 18px rgba(0, 240, 255, 0.42),
+        0 5px 14px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow:
+        0 0 26px rgba(0, 240, 255, 0.65),
+        0 6px 16px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, rgba(226, 236, 248, 0.22) 0%, rgba(16, 26, 68, 0.82) 52%, rgba(10, 15, 44, 0.92) 100%);
+      color: var(--text-primary);
+      border: 1.5px solid var(--silver-mid);
+      padding: 12px 20px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      box-shadow:
+        0 0 14px rgba(0, 240, 255, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14) 0%, rgba(10, 15, 44, 0.86) 100%);
+      border: 1.5px solid rgba(0, 240, 255, 0.55);
+      color: var(--text-primary);
+      font-size: 0.93rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow:
+        0 0 16px rgba(0, 240, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .result-box.visible {
+      display: flex;
+    }
+
+    .result-box.warning {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning-text);
+      box-shadow:
+        0 0 16px rgba(255, 179, 71, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .result-box.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.28);
+    }
+
+    .drops {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .drop {
+      width: 11px;
+      height: 15px;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #00F0FF 65%, #008eb3 100%);
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      display: inline-block;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+    }
+
+    .result-box.warning .drop {
+      background: radial-gradient(circle at 35% 30%, #fff4dc 0%, #ffb347 65%, #c96f00 100%);
+      box-shadow: 0 0 8px rgba(255, 179, 71, 0.7);
+    }
+
+    .timer-display-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 6px 0 18px;
+    }
+
+    .timer-ring {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.09) 0%, rgba(10, 15, 44, 0.65) 70%);
+      box-shadow:
+        inset 0 0 18px rgba(0, 240, 255, 0.14),
+        0 0 24px rgba(0, 240, 255, 0.12);
+    }
+
+    .timer-ring svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(159, 178, 201, 0.28);
+      stroke-width: 9;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 389.56;
+      stroke-dashoffset: 0;
+      filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.85));
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+    }
+
+    .ring-progress.done {
+      stroke: #5effd9;
+      filter: drop-shadow(0 0 8px rgba(94, 255, 217, 0.9));
+    }
+
+    .timer-value {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timer-hint {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: center;
+      min-height: 1.25em;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .button-row button {
+      flex: 1;
+    }
+
+    .card-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(190, 210, 232, 0.32);
+    }
+
+    .btn-reset-all {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 15, 44, 0.55) 100%);
+      color: var(--text-secondary);
+      border: 1px dashed var(--silver-mid);
+      padding: 11px 20px;
+      box-shadow: none;
+    }
+
+    .btn-reset-all:hover:not(:disabled) {
+      background: rgba(0, 240, 255, 0.1);
+      border-style: solid;
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 14px 10px;
+      }
+
+      .card {
+        padding: 24px 16px 20px;
+        border-radius: 22px;
+      }
+
+      .card::before {
+        border-radius: 22px;
+      }
+
+      header {
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-size: 1.38rem;
+        letter-spacing: 0.02em;
+      }
+
+      .subtitle {
+        font-size: 0.88rem;
+      }
+
+      .section {
+        padding: 16px 14px;
+        border-radius: 15px;
+      }
+
+      .section-title {
+        font-size: 0.92rem;
+      }
+
+      .slider-labels {
+        font-size: 0.72rem;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div class="badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+      </div>
+      <h1>Stress Burster Hair Gel</h1>
+      <p class="subtitle">Instant mental clutter relief.</p>
+    </header>
+
+    <section class="section" aria-labelledby="dose-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="dose-heading">Stress Dose Calculator</h2>
+        <div class="stress-pill" aria-live="polite">
+          Level: <span class="num" id="stressValue">5</span>/10
+        </div>
+      </div>
+
+      <div class="slider-wrap">
+        <label for="stressSlider" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Stress level from 1 (Mildly Tired) to 10 (Totally Overwhelmed)
+        </label>
+        <input
+          type="range"
+          id="stressSlider"
+          min="1"
+          max="10"
+          step="1"
+          value="5"
+        />
+        <div class="slider-labels">
+          <span>1 (Mildly Tired)</span>
+          <span>10 (Totally Overwhelmed)</span>
+        </div>
+      </div>
+
+      <button type="button" id="calculateBtn" class="btn-primary btn-full">
+        Calculate Gel Dose
+      </button>
+
+      <div id="doseResult" class="result-box" role="status" aria-live="polite">
+        <span class="drops" id="doseDrops" aria-hidden="true"></span>
+        <span id="doseText"></span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="timer-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="timer-heading">60-Second Brain Unwind Timer</h2>
+      </div>
+
+      <div class="timer-display-wrap">
+        <div class="timer-ring">
+          <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
+            <circle class="ring-track" cx="74" cy="74" r="62"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="74" cy="74" r="62"></circle>
+          </svg>
+          <div class="timer-value" id="timerDisplay" aria-live="off">01:00</div>
+        </div>
+        <p class="timer-hint" id="timerHint">Ready when you are.</p>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="startBtn" class="btn-primary">Start Timer</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+      </div>
+
+      <div id="timerMessage" class="result-box success" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="card-footer">
+      <button type="button" id="resetAllBtn" class="btn-secondary btn-full btn-reset-all">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        Reset Everything
+      </button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Stress Dose Calculator
+      const DEFAULT_STRESS_LEVEL = 5;
+      const stressSlider = document.getElementById("stressSlider");
+      const stressValue = document.getElementById("stressValue");
+      const calculateBtn = document.getElementById("calculateBtn");
+      const doseResult = document.getElementById("doseResult");
+      const doseDrops = document.getElementById("doseDrops");
+      const doseText = document.getElementById("doseText");
+      const resetAllBtn = document.getElementById("resetAllBtn");
+
+      function updateSliderVisual() {
+        const min = Number(stressSlider.min);
+        const max = Number(stressSlider.max);
+        const val = Number(stressSlider.value);
+        const percent = ((val - min) / (max - min)) * 100;
+        stressValue.textContent = String(val);
+        stressSlider.style.background =
+          `linear-gradient(to right, var(--accent) 0%, var(--accent) ${percent}%, var(--track-bg) ${percent}%, var(--track-bg) 100%)`;
+      }
+
+      function renderDrops(count) {
+        doseDrops.innerHTML = "";
+        for (let i = 0; i < count; i += 1) {
+          const drop = document.createElement("span");
+          drop.className = "drop";
+          doseDrops.appendChild(drop);
+        }
+      }
+
+      function calculateDose() {
+        const level = Number(stressSlider.value);
+        let message = "";
+        let drops = 1;
+        let isWarning = false;
+
+        if (level <= 3) {
+          message = "1 small pea-sized drop — light comb-through.";
+          drops = 1;
+        } else if (level <= 7) {
+          message = "2 drops — massage into temples for 30 seconds.";
+          drops = 2;
+        } else {
+          message = "3 drops — full slick-back and deep breath! (Warning: Max 1 use per day!)";
+          drops = 3;
+          isWarning = true;
+        }
+
+        renderDrops(drops);
+        doseText.textContent = message;
+        doseResult.classList.toggle("warning", isWarning);
+        doseResult.classList.remove("visible");
+        void doseResult.offsetWidth; // trigger gentle re-animation
+        doseResult.classList.add("visible");
+      }
+
+      stressSlider.addEventListener("input", updateSliderVisual);
+      calculateBtn.addEventListener("click", calculateDose);
+      updateSliderVisual();
+
+      // 60-Second Brain Unwind Timer
+      const TOTAL_SECONDS = 60;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 62;
+
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerHint = document.getElementById("timerHint");
+      const timerMessage = document.getElementById("timerMessage");
+      const ringProgress = document.getElementById("ringProgress");
+      const startBtn = document.getElementById("startBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      let remainingSeconds = TOTAL_SECONDS;
+      let timerId = null;
+
+      ringProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+
+      function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function updateTimerUI() {
+        timerDisplay.textContent = formatTime(remainingSeconds);
+        const fractionElapsed = (TOTAL_SECONDS - remainingSeconds) / TOTAL_SECONDS;
+        const offset = fractionElapsed * RING_CIRCUMFERENCE;
+        ringProgress.style.strokeDashoffset = String(offset);
+      }
+
+      function clearTimerInterval() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startTimer() {
+        if (timerId !== null) {
+          return;
+        }
+
+        if (remainingSeconds <= 0) {
+          remainingSeconds = TOTAL_SECONDS;
+          ringProgress.classList.remove("done");
+          updateTimerUI();
+        }
+
+        timerMessage.classList.remove("visible");
+        timerMessage.textContent = "";
+        timerHint.textContent = "Breathe in slowly... let your thoughts settle.";
+        startBtn.disabled = true;
+
+        timerId = setInterval(() => {
+          remainingSeconds -= 1;
+          updateTimerUI();
+
+          if (remainingSeconds <= 0) {
+            clearTimerInterval();
+            remainingSeconds = 0;
+            updateTimerUI();
+            ringProgress.classList.add("done");
+            timerHint.textContent = "Session complete.";
+            timerMessage.textContent = "All clear! Your stress is gone.";
+            timerMessage.classList.add("visible");
+            startBtn.disabled = false;
+          }
+        }, 1000);
+      }
+
+      function resetTimer() {
+        clearTimerInterval();
+        remainingSeconds = TOTAL_SECONDS;
+        ringProgress.classList.remove("done");
+        timerMessage.classList.remove("visible");
+        timerMessage.textContent = "";
+        timerHint.textContent = "Ready when you are.";
+        startBtn.disabled = false;
+        updateTimerUI();
+      }
+
+      function resetCalculator() {
+        stressSlider.value = String(DEFAULT_STRESS_LEVEL);
+        updateSliderVisual();
+        doseDrops.innerHTML = "";
+        doseText.textContent = "";
+        doseResult.classList.remove("visible", "warning");
+      }
+
+      function resetEverything() {
+        resetCalculator();
+        resetTimer();
+      }
+
+      startBtn.addEventListener("click", startTimer);
+      resetBtn.addEventListener("click", resetTimer);
+      resetAllBtn.addEventListener("click", resetEverything);
+      updateTimerUI();
+    })();
+  </script>
+</body>
+</html>
